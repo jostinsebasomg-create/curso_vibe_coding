@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Monitor ESP32 - Telemetría Interactiva</title>
+    <title>Monitor ESP32 - Gemelo Digital 3D</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -12,24 +12,66 @@
         <input type="radio" name="escenario" id="mode-normal" checked class="state-radio">
         <input type="radio" name="escenario" id="mode-carga" class="state-radio">
         <input type="radio" name="escenario" id="mode-alerta" class="state-radio">
+        <input type="checkbox" id="power-switch" class="power-checkbox" checked>
 
         <!-- Encabezado blanco -->
         <header class="header">
             <div class="title-group">
                 <h1>ESP32 // MOTOR-01</h1>
-                <p>Panel de control y telemetría</p>
+                <p>Gemelo digital 3D y telemetría de sensores</p>
             </div>
 
-            <!-- Interruptor interactivo de estado del motor -->
+            <!-- Interruptor interactivo de encendido/apagado -->
             <div class="controls-group">
-                <input type="checkbox" id="power-switch" class="power-checkbox" checked>
-                <label for="power-switch" class="power-btn" title="Haz clic para simular encendido/apagado">
+                <label for="power-switch" class="power-btn" title="Haz clic para encender o apagar el motor">
                     <span class="dot"></span>
                     <span class="text-on">Motor Activo (192.168.1.45)</span>
                     <span class="text-off">Motor Detenido (Standby)</span>
                 </label>
             </div>
         </header>
+
+        <!-- VISOR 3D DEL MOTOR (Parte superior) -->
+        <section class="motor-3d-panel">
+            <div class="visor-header">
+                <span class="visor-title">SIMULACIÓN CINEMÁTICA 3D // ROTOR PRINCIPAL</span>
+                <div class="rpm-readout">
+                    <span class="rpm-off">0 RPM (Detenido)</span>
+                    <span class="rpm-normal">1,450 RPM</span>
+                    <span class="rpm-carga">2,890 RPM</span>
+                    <span class="rpm-alerta">3,600 RPM [SOBRECARGA]</span>
+                </div>
+            </div>
+
+            <!-- Escena 3D -->
+            <div class="scene-3d">
+                <div class="motor-assembly">
+                    <!-- Base del motor -->
+                    <div class="motor-base"></div>
+                    
+                    <!-- Cuerpo / Estator con aletas -->
+                    <div class="motor-body">
+                        <div class="fin fin-1"></div>
+                        <div class="fin fin-2"></div>
+                        <div class="fin fin-3"></div>
+                        <div class="fin fin-4"></div>
+                        <div class="status-led"></div>
+                    </div>
+
+                    <!-- Tapa frontal -->
+                    <div class="motor-front-cap"></div>
+
+                    <!-- Rotor y Eje Giratorio 3D -->
+                    <div class="rotor-shaft">
+                        <div class="blade blade-1"></div>
+                        <div class="blade blade-2"></div>
+                        <div class="blade blade-3"></div>
+                        <div class="blade blade-4"></div>
+                        <div class="shaft-tip"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
         <!-- Selector interactivo de escenarios simulados -->
         <nav class="scenario-tabs">
@@ -49,7 +91,6 @@
                 </div>
                 
                 <div class="metric-container">
-                    <!-- Valores dinámicos según pestaña -->
                     <div class="metric val-normal">
                         <span class="value">64.2</span><span class="unit">°C</span>
                     </div>
@@ -138,7 +179,7 @@
 
         <!-- Pie de página blanco -->
         <footer class="footer">
-            <span>Haz clic en las pestañas superiores o en el botón de estado para interactuar</span>
+            <span>Interactúa con el interruptor de encendido o cambia el estado de carga</span>
             <span>Uptime ESP32: 14d 06h 22m</span>
         </footer>
     </main>
